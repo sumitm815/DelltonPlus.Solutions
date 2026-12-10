@@ -1,0 +1,112 @@
+@page "/products/{Slug}"
+@page "/accounting"
+@page "/oneplatform"
+@inject NavigationManager NavigationManager
+
+@if (_product is null)
+{
+    <PageTitle>Product not found | DelltonPlus Solutions</PageTitle>
+    <PageHero Eyebrow="Products" Title="We could not find" Accent="that product" Lead="It may have been renamed. See all our current solutions.">
+        <div class="actions"><a class="btn btn-primary" href="/products">View all products</a></div>
+    </PageHero>
+}
+else
+{
+    <PageTitle>@_product.Name | DelltonPlus Solutions</PageTitle>
+    <HeadContent>
+        <meta name="description" content="@_product.Summary" />
+    </HeadContent>
+
+    <div class="accent-@_product.Accent">
+        <section class="phero phero-product">
+            <div class="glow glow-a glow-accent" aria-hidden="true"></div>
+            <div class="wrap hero-grid">
+                <div>
+                    <span class="eyebrow">@_product.Category</span>
+                    <h1>@_product.Headline</h1>
+                    <p class="lead">@_product.Summary</p>
+                    <div class="actions">
+                        <a class="btn btn-primary btn-lg" href="@_product.EnquiryUrl">@_product.CallToAction <Icon Name="arrow_forward" /></a>
+                        @if (_product.LiveUrl is not null)
+                        {
+                            <a class="btn btn-ghost btn-lg" href="@_product.LiveUrl" target="_blank" rel="noopener">Visit product website <Icon Name="open_in_new" /></a>
+                        }
+                    </div>
+                    @if (_product.Note is not null)
+                    {
+                        <p class="note"><Icon Name="info" /> @_product.Note</p>
+                    }
+                </div>
+                <div class="stack">
+                    <div class="stack-head">
+                        <img class="app-icon app-icon-sm" src="@_product.IconImage" alt="" width="38" height="38" />
+                        @_product.Name · @(_product.IsReadyProduct ? "how your team uses it" : "how we deliver it")
+                    </div>
+                    <ol class="flow">
+                        @foreach (var step in _product.Workflow)
+                        {
+                            <li>@step</li>
+                        }
+                    </ol>
+                    <div class="stack-foot"><span><strong>Best suited for:</strong> @_product.Audience</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="wrap">
+                <SectionHead Eyebrow="@(_product.IsReadyProduct ? "Modules" : "Starting scope")"
+                             Title="@($"What {_product.ShortName}")" Accent="covers" />
+                <div class="grid g3">
+                    @foreach (var m in _product.Modules)
+                    {
+                        <div class="card reveal">
+                            <span class="icon-tile"><Icon Name="@m.Icon" /></span>
+                            <h3>@m.Title</h3>
+                            <p>@m.Text</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-soft">
+            <div class="wrap narrow">
+                <SectionHead Eyebrow="Questions" Title="Straight" Accent="answers" />
+                <FaqList Items="_product.Questions" />
+                <p class="fine fine-gap">Features available to you depend on the agreed plan, configuration, third-party services and devices. These are confirmed in your quotation.</p>
+            </div>
+        </section>
+    </div>
+
+    <section class="section">
+        <div class="wrap">
+            <SectionHead Eyebrow="More from DelltonPlus" Title="Other" Accent="solutions" />
+            <div class="grid g4">
+                @foreach (var other in ProductCatalog.All.Where(p => p.Slug != _product.Slug))
+                {
+                    <a class="card accent-@other.Accent reveal" @key="other.Slug" href="@other.Url">
+                        <img class="app-icon" src="@other.IconImage" alt="" width="48" height="48" loading="lazy" />
+                        <h3>@other.Name</h3>
+                        <p>@other.Category</p>
+                    </a>
+                }
+            </div>
+        </div>
+    </section>
+
+    <CtaBand Title="@($"Interested in {_product.Name}?")" Button="@_product.CallToAction" Href="@_product.EnquiryUrl" />
+}
+
+@code {
+    [Parameter] public string? Slug { get; set; }
+
+    private Product? _product;
+
+    protected override void OnParametersSet()
+    {
+        // /accounting and /oneplatform are older addresses without a slug parameter.
+        var slug = Slug ?? NavigationManager.ToBaseRelativePath(NavigationManager.Uri).Split('?', '#')[0].Trim('/');
+        _product = ProductCatalog.Find(slug);
+    }
+}

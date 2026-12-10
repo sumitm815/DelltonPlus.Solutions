@@ -1,0 +1,20 @@
+<a class="pcard accent-@Product.Accent reveal" href="@Product.Url">
+    <div class="pcard-top">
+        <img class="app-icon" src="@Product.IconImage" alt="" width="48" height="48" loading="lazy" />
+        <span class="tag">@(Product.IsReadyProduct ? "Ready product" : "Scoped project")</span>
+    </div>
+    <small class="pcard-cat">@Product.Category</small>
+    <h3>@Product.Name</h3>
+    <p>@Product.Headline</p>
+    <ul class="ticks">
+        @foreach (var h in Product.Highlights)
+        {
+            <li><Icon Name="check" />@h</li>
+        }
+    </ul>
+    <span class="more">Explore @Product.ShortName <Icon Name="arrow_forward" /></span>
+</a>
+
+@code {
+    [Parameter, EditorRequired] public Product Product { get; set; } = default!;
+}

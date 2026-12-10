@@ -1,0 +1,20 @@
+<section class="section">
+    <div class="wrap">
+        <div class="cta reveal">
+            <div class="glow glow-cta" aria-hidden="true"></div>
+            <h2>@Title</h2>
+            <p>@Text</p>
+            <div class="actions">
+                <a class="btn btn-primary btn-lg" href="@Href">@Button <Icon Name="arrow_forward" /></a>
+                <a class="btn btn-ghost btn-lg" href="@Company.PhoneLink"><Icon Name="call" /> @Company.Phone</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+@code {
+    [Parameter] public string Title { get; set; } = "Tell us what you want to build or improve";
+    [Parameter] public string Text { get; set; } = "Share how your team works today. We will suggest a product, a custom build, or tell you honestly if we are not the right fit.";
+    [Parameter] public string Button { get; set; } = "Start a conversation";
+    [Parameter] public string Href { get; set; } = "/contact";
+}

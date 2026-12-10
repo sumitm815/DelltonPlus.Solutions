@@ -1,0 +1,13 @@
+<div class="faq">
+    @foreach (var q in Items)
+    {
+        <details class="reveal">
+            <summary>@q.Ask <Icon Name="add" /></summary>
+            <p>@q.Answer</p>
+        </details>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public IEnumerable<Question> Items { get; set; } = [];
+}

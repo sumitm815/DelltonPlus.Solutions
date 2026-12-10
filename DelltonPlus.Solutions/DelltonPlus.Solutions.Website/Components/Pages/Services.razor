@@ -1,0 +1,56 @@
+@page "/services"
+
+<PageTitle>IT Services | DelltonPlus Solutions</PageTitle>
+
+<HeadContent>
+    <meta name="description" content="AI-assisted features, cloud deployment and support, custom web, mobile and desktop software, integrations and data migration from DelltonPlus Solutions." />
+</HeadContent>
+
+<PageHero Eyebrow="IT services" Title="Build, connect and support" Accent="your software"
+          Lead="Practical engineering services from the team that builds the DelltonPlus products.">
+    <div class="actions">
+        @foreach (var s in ServiceCatalog.All)
+        {
+            <a class="btn btn-ghost btn-sm" href="@($"/services#{s.Id}")"><Icon Name="@s.Icon" /> @s.Title</a>
+        }
+    </div>
+</PageHero>
+
+@foreach (var s in ServiceCatalog.All)
+{
+    <section class="section service accent-@s.Accent" id="@s.Id">
+        <div class="wrap split">
+            <div class="split-side reveal">
+                <span class="icon-tile icon-tile-lg"><Icon Name="@s.Icon" /></span>
+                <h2>@s.Title</h2>
+                <p class="muted">@s.Text</p>
+                <a class="btn btn-ghost" href="@($"/contact?product={s.Id}")">Discuss this <Icon Name="arrow_forward" /></a>
+            </div>
+            <div class="grid g2">
+                @foreach (var item in s.Items)
+                {
+                    <div class="card reveal">
+                        <span class="icon-tile icon-tile-sm"><Icon Name="@item.Icon" /></span>
+                        <h3>@item.Title</h3>
+                        <p>@item.Text</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+<section class="section section-soft">
+    <div class="wrap">
+        <SectionHead Eyebrow="Technology" Title="The tools" Accent="we work with"
+                     Lead="We build on the Microsoft .NET platform and connect to outside services where the project needs them." />
+        <ul class="chips chips-center">
+            @foreach (var t in ServiceCatalog.Technologies)
+            {
+                <li>@t</li>
+            }
+        </ul>
+    </div>
+</section>
+
+<CtaBand Title="Have a project in mind?" Text="Share what you want to build. We will ask questions, outline a scope and tell you honestly if it fits our skills." />

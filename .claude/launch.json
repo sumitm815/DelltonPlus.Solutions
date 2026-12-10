@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dellton-website",
+      "runtimeExecutable": "dotnet",
+      "runtimeArgs": ["run", "--project", "DelltonPlus.Solutions/DelltonPlus.Solutions.Website", "--no-launch-profile", "--", "--urls", "http://localhost:5064", "--environment", "Development"],
+      "port": 5064
+    }
+  ]
+}

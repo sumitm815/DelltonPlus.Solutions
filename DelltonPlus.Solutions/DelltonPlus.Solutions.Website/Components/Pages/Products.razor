@@ -1,0 +1,48 @@
+@page "/products"
+
+<PageTitle>Products & Solutions | DelltonPlus Solutions</PageTitle>
+
+<HeadContent>
+    <meta name="description" content="DelltonPlus products delivered as solutions: HRMS and payroll, accounting and billing, marketing and leads, education ERP and a real estate solution." />
+</HeadContent>
+
+<PageHero Eyebrow="Products as solutions" Title="Software we have built," Accent="ready for your business"
+          Lead="Ready products and a scoped real estate solution. We set them up, move the agreed data and train your team." />
+
+<section class="section">
+    <div class="wrap">
+        <div class="grid g3">
+            @foreach (var p in ProductCatalog.All)
+            {
+                <ProductCard @key="p.Slug" Product="p" />
+            }
+            <div class="pcard pcard-help reveal">
+                <h3>Need something different?</h3>
+                <p>When a product is not enough, the same team builds custom software around your process.</p>
+                <a class="btn btn-primary" href="/services">See IT services <Icon Name="arrow_forward" /></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-soft">
+    <div class="wrap">
+        <SectionHead Eyebrow="Which one fits" Title="Choose by the work" Accent="you need done" />
+        <div class="grid g2">
+            @foreach (var p in ProductCatalog.All)
+            {
+                <a class="card card-plain accent-@p.Accent reveal" href="@p.Url">
+                    <div class="pcard-top">
+                        <img class="app-icon" src="@p.IconImage" alt="" width="48" height="48" loading="lazy" />
+                        <span class="tag">@p.Category</span>
+                    </div>
+                    <h3 class="card-title-lg">@p.Name</h3>
+                    <p>@p.Summary</p>
+                    <p class="suited"><strong>Best suited for:</strong> @p.Audience</p>
+                </a>
+            }
+        </div>
+    </div>
+</section>
+
+<CtaBand Title="See it with your own examples" Text="Share how your team works today and we will show the relevant screens, including what is not covered." Button="Book a demo" />

@@ -1,0 +1,81 @@
+@page "/contact"
+
+<PageTitle>Contact | DelltonPlus Solutions</PageTitle>
+
+<HeadContent>
+    <meta name="description" content="Book a demo or discuss a software project with DelltonPlus Solutions, Morena, India." />
+</HeadContent>
+
+<PageHero Eyebrow="Contact" Title="Book a demo or" Accent="ask a question"
+          Lead="Tell us a little about your business. We reply during business hours." />
+
+<section class="section">
+    <div class="wrap contact-grid">
+        <div class="panel reveal">
+            <h2>Write to us</h2>
+            <p class="muted">Fill in the details and press the button. Your email app opens with the message ready to send. Fields marked * are required.</p>
+
+            <form class="form" data-mail-form="@Company.Email">
+                <div class="grid g2">
+                    <label>Full name *<input type="text" name="name" autocomplete="name" maxlength="100" required /></label>
+                    <label>Email address *<input type="email" name="email" autocomplete="email" maxlength="150" required /></label>
+                    <label>Phone number<input type="tel" name="phone" autocomplete="tel" maxlength="20" /></label>
+                    <label>Company / organization<input type="text" name="company" autocomplete="organization" maxlength="150" /></label>
+                </div>
+
+                <label>I am interested in
+                    <select name="interest">
+                        <option value="">Select an option</option>
+                        <optgroup label="Products">
+                            @foreach (var p in ProductCatalog.All)
+                            {
+                                <option value="@p.Slug" selected="@(p.Slug == _interest)">@p.Name</option>
+                            }
+                        </optgroup>
+                        <optgroup label="IT services">
+                            @foreach (var s in ServiceCatalog.All)
+                            {
+                                <option value="@s.Id" selected="@(s.Id == _interest)">@s.Title</option>
+                            }
+                        </optgroup>
+                        <option value="other">Something else</option>
+                    </select>
+                </label>
+
+                <label>Message *<textarea name="message" rows="5" maxlength="2000" placeholder="What would you like to improve? How many people will use it?" required></textarea></label>
+
+                <button type="submit" class="btn btn-primary btn-lg">Open email to send <Icon Name="send" /></button>
+
+                <div class="msg" role="status" data-form-note hidden>
+                    <Icon Name="info" />
+                    <span>Your email app should now be open with the message filled in. Press send there to reach us. If nothing opened, write to <a href="@($"mailto:{Company.Email}")"><strong>@Company.Email</strong></a>.</span>
+                </div>
+
+                <p class="fine">This form does not store anything on our website. See our <a href="/privacy">Privacy Policy</a>.</p>
+            </form>
+        </div>
+
+        <aside class="contact-side reveal">
+            <a class="info" href="@Company.PhoneLink"><span class="icon-tile"><Icon Name="call" /></span><span><strong>Call us</strong>@Company.Phone</span></a>
+            <a class="info" href="@($"mailto:{Company.Email}")"><span class="icon-tile"><Icon Name="mail" /></span><span><strong>Email</strong>@Company.Email</span></a>
+            <div class="info"><span class="icon-tile"><Icon Name="schedule" /></span><span><strong>Business hours</strong>@Company.Hours</span></div>
+            <a class="info" href="@Company.MapLink" target="_blank" rel="noopener">
+                <span class="icon-tile"><Icon Name="location_on" /></span>
+                <span><strong>Office</strong>@Company.AddressLine1, @Company.AddressLine2, @Company.AddressLine3<em>Open in Google Maps</em></span>
+            </a>
+        </aside>
+    </div>
+</section>
+
+@code {
+    /// <summary>Preselects the interest list when the visitor arrives from a product or service page.</summary>
+    [SupplyParameterFromQuery(Name = "product")] public string? ProductSlug { get; set; }
+
+    private string? _interest;
+
+    protected override void OnParametersSet()
+    {
+        _interest = ProductCatalog.Find(ProductSlug)?.Slug
+            ?? ServiceCatalog.All.FirstOrDefault(s => string.Equals(s.Id, ProductSlug, StringComparison.OrdinalIgnoreCase))?.Id;
+    }
+}

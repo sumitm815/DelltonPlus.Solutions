@@ -1,0 +1,202 @@
+﻿@page "/"
+
+<PageTitle>DelltonPlus Solutions | IT Services, Cloud, AI & Business Software</PageTitle>
+
+<HeadContent>
+    <meta name="description" content="DelltonPlus Solutions is an IT services company in India. We build custom software, deploy it to the cloud, add AI-assisted features and offer ready products for HR, accounting, marketing and education." />
+</HeadContent>
+
+<section class="hero">
+    <div class="glow glow-a" aria-hidden="true"></div>
+    <div class="glow glow-b" aria-hidden="true"></div>
+    <div class="glow glow-c" aria-hidden="true"></div>
+
+    <div class="wrap">
+        <div class="hero-grid">
+            <div>
+                <span class="eyebrow">IT services &amp; business products</span>
+                <h1>Software, cloud and AI that <em>run your business</em></h1>
+                <p class="lead">We engineer custom software, put it online properly and add AI where it saves time. And when a ready product fits, we deliver our own solutions for HR, accounting, marketing and education.</p>
+                <div class="actions">
+                    <a class="btn btn-primary btn-lg" href="/contact">Start a conversation <Icon Name="arrow_forward" /></a>
+                    <a class="btn btn-ghost btn-lg" href="/products">Explore our products</a>
+                </div>
+                <ul class="hero-points">
+                    <li><Icon Name="check_circle" />Scope agreed in writing</li>
+                    <li><Icon Name="check_circle" />People in control of AI</li>
+                    <li><Icon Name="check_circle" />Training and support planned in</li>
+                </ul>
+            </div>
+
+            <div class="stack">
+                <div class="stack-head"><span class="dots"><i></i><i></i><i></i></span>What we deliver, layer by layer</div>
+                @for (var i = 0; i < ServiceCatalog.All.Length; i++)
+                {
+                    var s = ServiceCatalog.All[i];
+                    <a class="layer accent-@s.Accent" href="@($"/services#{s.Id}")">
+                        <span class="icon-tile"><Icon Name="@s.Icon" /></span>
+                        <span><strong>@s.Title</strong><small>@s.Short</small></span>
+                        <span class="layer-no">0@(i + 1)</span>
+                    </a>
+                }
+                <a class="layer" href="/products">
+                    <span class="icon-tile"><Icon Name="apps" /></span>
+                    <span><strong>Ready products</strong><small>@string.Join(" · ", ProductCatalog.All.Select(p => p.ShortName))</small></span>
+                    <span class="layer-no">05</span>
+                </a>
+                <div class="stack-foot"><span class="pulse"></span>AI drafts and suggests. Your team reviews and decides.</div>
+            </div>
+        </div>
+
+        <dl class="stats reveal">
+            <div><dt>10+ years</dt><dd>of software development experience</dd></div>
+            <div><dt>@ProductCatalog.All.Length solutions</dt><dd>for HR, accounts, marketing, education and property</dd></div>
+            <div><dt>@ServiceCatalog.All.Length service lines</dt><dd>software, cloud, integrations and AI</dd></div>
+            <div><dt>Web · Mobile · Desktop</dt><dd>built on the Microsoft .NET platform</dd></div>
+        </dl>
+    </div>
+</section>
+
+<div class="marquee" aria-label="Technologies we work with">
+    <ul class="marquee-track">
+        @for (var round = 0; round < 2; round++)
+        {
+            foreach (var t in ServiceCatalog.Technologies)
+            {
+                <li aria-hidden="@(round == 1 ? "true" : null)">@t</li>
+            }
+        }
+    </ul>
+</div>
+
+<section class="section">
+    <div class="wrap">
+        <SectionHead Eyebrow="IT services" Title="One team to build, connect," Accent="deploy and support"
+                     Lead="Practical engineering services from the same people who build the DelltonPlus products." />
+
+        <div class="bento">
+            <a class="bento-item span-4 accent-violet reveal" href="/services#ai">
+                <span class="icon-tile icon-tile-lg"><Icon Name="auto_awesome" /></span>
+                <h3>AI-assisted features, with people in control</h3>
+                <p>Drafting from your own business information, reading documents for import and suggesting the next step. Every result is reviewed by a person, and usage is recorded so cost stays visible.</p>
+                <ul class="flowline" aria-label="How AI is used">
+                    <li><Icon Name="database" />Your business data</li>
+                    <li class="arrow"><Icon Name="arrow_forward" /></li>
+                    <li><Icon Name="auto_awesome" />AI draft</li>
+                    <li class="arrow"><Icon Name="arrow_forward" /></li>
+                    <li class="is-key"><Icon Name="how_to_reg" />Human review</li>
+                    <li class="arrow"><Icon Name="arrow_forward" /></li>
+                    <li><Icon Name="task_alt" />Approved result</li>
+                </ul>
+                <span class="more">AI-assisted features <Icon Name="arrow_forward" /></span>
+            </a>
+
+            <a class="bento-item span-2 accent-blue reveal" href="/services#cloud">
+                <span class="icon-tile icon-tile-lg"><Icon Name="cloud_upload" /></span>
+                <h3>Cloud deployment &amp; support</h3>
+                <p>Server or cloud hosting, domain, secure connection, backups, training and ongoing care.</p>
+                <span class="more">Deployment &amp; support <Icon Name="arrow_forward" /></span>
+            </a>
+
+            <a class="bento-item span-3 accent-emerald reveal" href="/services#software">
+                <span class="icon-tile icon-tile-lg"><Icon Name="code" /></span>
+                <h3>Custom software development</h3>
+                <p>Applications designed around your users and rules, built in stages so you can review progress.</p>
+                <ul class="chips">
+                    <li>Web applications</li><li>Mobile apps</li><li>Windows utilities</li><li>APIs &amp; databases</li>
+                </ul>
+                <span class="more">Custom software <Icon Name="arrow_forward" /></span>
+            </a>
+
+            <a class="bento-item span-3 accent-amber reveal" href="/services#integration">
+                <span class="icon-tile icon-tile-lg"><Icon Name="hub" /></span>
+                <h3>Integrations &amp; data migration</h3>
+                <p>Make your systems work together and bring old data across with mapping, validation and checks.</p>
+                <ul class="chips">
+                    <li>Payment gateways</li><li>Meta business</li><li>Single sign-in</li><li>Data migration</li>
+                </ul>
+                <span class="more">Integrations &amp; migration <Icon Name="arrow_forward" /></span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="section section-soft">
+    <div class="wrap">
+        <SectionHead Eyebrow="Products as solutions" Title="Start with a product that" Accent="already exists"
+                     Lead="Each solution is focused on a clear set of day-to-day jobs. Start with one and grow when you are ready." />
+        <div class="grid g3">
+            @foreach (var p in ProductCatalog.All)
+            {
+                <ProductCard @key="p.Slug" Product="p" />
+            }
+            <div class="pcard pcard-help reveal">
+                <h3>Not sure which one fits?</h3>
+                <p>Describe the work that takes the most time today. We will suggest a product, a custom build, or tell you if we are not the right choice.</p>
+                <a class="btn btn-primary" href="/contact">Talk to us <Icon Name="arrow_forward" /></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap split">
+        <div class="split-side reveal">
+            <span class="eyebrow">How we design</span>
+            <h2>Built for control, <em>not just data entry</em></h2>
+            <p class="muted">These principles guide our products and projects. The exact controls differ from product to product and are shown in each demo.</p>
+            <a class="btn btn-ghost" href="/about">About the company <Icon Name="arrow_forward" /></a>
+        </div>
+        <div class="grid g2">
+            @foreach (var f in _principles)
+            {
+                <div class="card reveal">
+                    <span class="icon-tile"><Icon Name="@f.Icon" /></span>
+                    <h3>@f.Title</h3>
+                    <p>@f.Text</p>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="section section-soft">
+    <div class="wrap">
+        <SectionHead Eyebrow="Getting started" Title="A clear path from first call" Accent="to daily use" />
+        <ol class="steps">
+            <li class="reveal"><h3>Understand</h3><p>We discuss your users, current records and the problems to solve.</p></li>
+            <li class="reveal"><h3>Demonstrate</h3><p>You see the relevant workflow, including what is not covered.</p></li>
+            <li class="reveal"><h3>Agree</h3><p>Scope, migration, training, timeline and price are written down.</p></li>
+            <li class="reveal"><h3>Set up</h3><p>We configure, import the agreed data and you verify it.</p></li>
+            <li class="reveal"><h3>Support</h3><p>Your team is trained and we help as they start using it.</p></li>
+        </ol>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap narrow">
+        <SectionHead Eyebrow="Questions" Title="Before you" Accent="get in touch" />
+        <FaqList Items="_questions" />
+    </div>
+</section>
+
+<CtaBand />
+
+@code {
+    private static readonly Feature[] _principles =
+    [
+        new("lock_person", "Role-based access", "People see the menus, records and actions that match their role."),
+        new("domain", "Company-level separation", "Our business products keep each company's records separate."),
+        new("task_alt", "Approvals where they matter", "Sensitive changes can be routed to the right person before they take effect."),
+        new("summarize", "Reports you can take away", "Dashboards and reports help owners and managers review what is happening.")
+    ];
+
+    private static readonly Question[] _questions =
+    [
+        new("How much do the products cost?", "Pricing depends on the product, number of users, setup and migration. You receive a written quotation after we understand your requirement."),
+        new("Can you move our existing data?", "In many cases, yes. We first review a sample of your data and agree what can be imported and how it will be checked."),
+        new("Do you build custom software?", "Yes. We take up web, mobile, desktop and integration work with an agreed scope."),
+        new("How do you use AI in projects?", "Where it saves time: drafting, reading documents and suggesting next steps. A person reviews the result, and AI usage is recorded so its cost stays visible."),
+        new("Where are you located?", $"Our office is in Morena, Madhya Pradesh, India. You can reach us on {Company.Phone} or {Company.Email}.")
+    ];
+}

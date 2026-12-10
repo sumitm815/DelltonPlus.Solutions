@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Dellton+ Auth</title>
+  <defs>
+    <linearGradient id="bgAuth" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4CC4FF"/>
+      <stop offset="0.5" stop-color="#20B2FF"/>
+      <stop offset="1" stop-color="#0E8FE0"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bgAuth)"/>
+  <path d="M398 92V136M376 114H420" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+  <g fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M256 130L356 168V254C356 320 312 364 256 390C200 364 156 320 156 254V168Z"/>
+    <circle cx="256" cy="236" r="26" fill="#fff" stroke="none"/>
+    <path d="M256 246V304" stroke-width="22"/>
+  </g>
+</svg>

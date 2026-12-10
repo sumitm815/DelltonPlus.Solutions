@@ -1,0 +1,128 @@
+﻿@inherits LayoutComponentBase
+
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="hdr" data-hdr>
+    <div class="wrap hdr-row">
+        <a href="/" class="brand" aria-label="@Company.Name home">
+            <img class="brand-logo" src="images/logo-192.png" alt="DelltonPlus logo" width="182" height="192" />
+            <span class="brand-name">Dellton<b>Plus</b><small>Solutions</small></span>
+        </a>
+
+        <nav class="nav" id="site-nav" aria-label="Main navigation">
+            <NavLink href="/" class="nav-link" Match="NavLinkMatch.All">Home</NavLink>
+
+            <div class="nav-drop">
+                <NavLink href="/services" class="nav-link" Match="NavLinkMatch.Prefix">Services <Icon Name="expand_more" Class="caret" /></NavLink>
+                <div class="drop">
+                    <p class="drop-title">IT services</p>
+                    @foreach (var s in ServiceCatalog.All)
+                    {
+                        <a class="drop-item accent-@s.Accent" href="@($"/services#{s.Id}")">
+                            <span class="icon-tile icon-tile-sm"><Icon Name="@s.Icon" /></span>
+                            <span><strong>@s.Title</strong><small>@s.Short</small></span>
+                        </a>
+                    }
+                </div>
+            </div>
+
+            <div class="nav-drop">
+                <NavLink href="/products" class="nav-link" Match="NavLinkMatch.Prefix">Products <Icon Name="expand_more" Class="caret" /></NavLink>
+                <div class="drop drop-wide">
+                    <p class="drop-title">Our products, delivered as solutions</p>
+                    <div class="drop-cols">
+                        @foreach (var p in ProductCatalog.All)
+                        {
+                            <a class="drop-item accent-@p.Accent" href="@p.Url">
+                                <img class="app-icon app-icon-sm" src="@p.IconImage" alt="" width="38" height="38" />
+                                <span><strong>@p.Name</strong><small>@p.Category</small></span>
+                            </a>
+                        }
+                        <a class="drop-item" href="/products">
+                            <span class="icon-tile icon-tile-sm"><Icon Name="grid_view" /></span>
+                            <span><strong>Compare all solutions</strong><small>See which one fits your business</small></span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <NavLink href="/industries" class="nav-link" Match="NavLinkMatch.Prefix">Industries</NavLink>
+            <NavLink href="/about" class="nav-link" Match="NavLinkMatch.Prefix">About</NavLink>
+            <NavLink href="/contact" class="nav-link" Match="NavLinkMatch.Prefix">Contact</NavLink>
+        </nav>
+
+        <div class="hdr-tools">
+            <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch between dark and light theme">
+                <Icon Name="light_mode" Class="when-dark" /><Icon Name="dark_mode" Class="when-light" />
+            </button>
+            <a href="/contact" class="btn btn-primary btn-sm hdr-cta">Let's talk <Icon Name="arrow_forward" /></a>
+            <button type="button" class="icon-btn burger" data-nav-toggle aria-label="Menu" aria-controls="site-nav" aria-expanded="false">
+                <Icon Name="menu" Class="when-closed" /><Icon Name="close" Class="when-open" />
+            </button>
+        </div>
+    </div>
+</header>
+
+<main id="content">
+    @Body
+</main>
+
+<footer class="ftr">
+    <div class="wrap">
+        <div class="ftr-grid">
+            <div class="ftr-about">
+                <a href="/" class="brand">
+                    <img class="brand-logo" src="images/logo-192.png" alt="DelltonPlus logo" width="182" height="192" />
+                    <span class="brand-name">Dellton<b>Plus</b><small>Solutions</small></span>
+                </a>
+                <p>IT services and business software for HR, accounting, marketing, education and real estate, built and supported from Madhya Pradesh, India.</p>
+            </div>
+
+            <div>
+                <h4>Services</h4>
+                <ul>
+                    @foreach (var s in ServiceCatalog.All)
+                    {
+                        <li><a href="@($"/services#{s.Id}")">@s.Title</a></li>
+                    }
+                </ul>
+            </div>
+
+            <div>
+                <h4>Products</h4>
+                <ul>
+                    @foreach (var p in ProductCatalog.All)
+                    {
+                        <li><a class="foot-app" href="@p.Url"><img class="app-icon app-icon-xs" src="@p.IconImage" alt="" width="20" height="20" loading="lazy" />@p.Name</a></li>
+                    }
+                </ul>
+            </div>
+
+            <div>
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="/about">About us</a></li>
+                    <li><a href="/industries">Industries</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                    <li><a href="/privacy">Privacy Policy</a></li>
+                    <li><a href="/terms">Terms of Use</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Reach us</h4>
+                <ul class="ftr-contact">
+                    <li><Icon Name="location_on" /><span>@Company.AddressLine1<br />@Company.AddressLine2<br />@Company.AddressLine3</span></li>
+                    <li><Icon Name="mail" /><a href="@($"mailto:{Company.Email}")">@Company.Email</a></li>
+                    <li><Icon Name="call" /><a href="@Company.PhoneLink">@Company.Phone</a></li>
+                    <li><Icon Name="schedule" /><span>@Company.Hours</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="ftr-base">
+            <span>&copy; @DateTime.Now.Year @Company.LegalName. All rights reserved.</span>
+            <span>Designed and engineered in India.</span>
+        </div>
+    </div>
+</footer>

@@ -1,0 +1,56 @@
+@page "/industries"
+
+<PageTitle>Industries | DelltonPlus Solutions</PageTitle>
+
+<HeadContent>
+    <meta name="description" content="Software from DelltonPlus for education, trading and retail, real estate, marketing teams and growing employers." />
+</HeadContent>
+
+<PageHero Eyebrow="Industries" Title="Where our software" Accent="fits"
+          Lead="We focus on areas where we have a product or a defined scope to start from." />
+
+<section class="section">
+    <div class="wrap grid g2">
+        @foreach (var item in _industries)
+        {
+            var product = ProductCatalog.Find(item.Slug)!;
+            <a class="card accent-@product.Accent reveal" href="@product.Url">
+                <span class="icon-tile icon-tile-lg"><Icon Name="@item.Icon" /></span>
+                <h3 class="card-title-lg">@item.Title</h3>
+                <p>@item.Need</p>
+                <ul class="ticks ticks-gap">
+                    @foreach (var point in item.Points)
+                    {
+                        <li><Icon Name="check" />@point</li>
+                    }
+                </ul>
+                <span class="more">@product.Name <Icon Name="arrow_forward" /></span>
+            </a>
+        }
+        <div class="pcard pcard-help reveal">
+            <h3>Your industry is not listed?</h3>
+            <p>Many business processes share the same needs. Tell us yours and we will say whether a product or a custom build makes sense.</p>
+            <a class="btn btn-primary" href="/contact">Contact us <Icon Name="arrow_forward" /></a>
+        </div>
+    </div>
+</section>
+
+<CtaBand />
+
+@code {
+    private record Industry(string Icon, string Title, string Need, string[] Points, string Slug);
+
+    private static readonly Industry[] _industries =
+    [
+        new("school", "Education", "Institutions need admissions, fees, academics and communication to work from the same student record.",
+            ["Schools and colleges", "Coaching institutes", "Multi-branch groups"], "oneplatform"),
+        new("storefront", "Trading, wholesale & retail", "Shops and distributors need billing, stock and customer dues to agree with each other.",
+            ["Hardware and electrical", "Auto spare parts", "Wholesale and counter sales"], "accounting"),
+        new("groups", "Employers with teams & shifts", "Growing organizations need one place for hiring, attendance, leave and pay.",
+            ["Multi-branch companies", "Shift-based teams", "HR and payroll departments"], "hrms"),
+        new("apartment", "Real estate", "Property businesses need listings, enquiries and site visits to be followed up on time.",
+            ["Developers", "Brokers and agencies", "Property sales teams"], "real-estate"),
+        new("campaign", "Marketing teams", "Teams need to plan content, publish it and see which enquiries it brings.",
+            ["Local and online businesses", "In-house marketing teams", "Teams managing social channels"], "marketing")
+    ];
+}

@@ -1,0 +1,20 @@
+<section class="phero">
+    <div class="glow glow-a" aria-hidden="true"></div>
+    <div class="wrap phero-in">
+        <span class="eyebrow">@Eyebrow</span>
+        <h1>@Title@if (!string.IsNullOrEmpty(Accent)) {<text>@(" ")</text><em>@Accent</em>}</h1>
+        @if (!string.IsNullOrEmpty(Lead))
+        {
+            <p class="lead">@Lead</p>
+        }
+        @ChildContent
+    </div>
+</section>
+
+@code {
+    [Parameter] public string? Eyebrow { get; set; }
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    [Parameter] public string? Accent { get; set; }
+    [Parameter] public string? Lead { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}
