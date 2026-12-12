@@ -1,4 +1,4 @@
-// DelltonPlus website behaviour: theme switch, mobile menu, scroll effects and the contact form.
+// DelltonPlus website behaviour: theme switch, mobile menu and scroll effects.
 // Pages are swapped by Blazor enhanced navigation, so page-level setup runs again after every navigation.
 (function () {
     'use strict';
@@ -77,37 +77,6 @@
 
     document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') closeMenu();
-    });
-
-    // The website has no server-side form handling. The contact form opens the visitor's own email app with the message filled in.
-    document.addEventListener('submit', function (e) {
-        var form = e.target.closest('[data-mail-form]');
-        if (!form) return;
-        e.preventDefault();
-        if (!form.reportValidity()) return;
-
-        var data = new FormData(form);
-        var value = function (name) { return (data.get(name) || '').toString().trim(); };
-        var interest = form.querySelector('[name="interest"]');
-        var interestText = interest && interest.value ? interest.options[interest.selectedIndex].text : 'General enquiry';
-
-        var lines = [
-            'Name: ' + value('name'),
-            'Email: ' + value('email'),
-            'Phone: ' + (value('phone') || '-'),
-            'Company: ' + (value('company') || '-'),
-            'Interested in: ' + interestText,
-            '',
-            value('message')
-        ];
-
-        var link = 'mailto:' + form.getAttribute('data-mail-form')
-            + '?subject=' + encodeURIComponent('Website enquiry: ' + interestText)
-            + '&body=' + encodeURIComponent(lines.join('\n'));
-
-        window.location.href = link;
-        var note = form.querySelector('[data-form-note]');
-        if (note) note.hidden = false;
     });
 
     window.addEventListener('scroll', onScroll, { passive: true });

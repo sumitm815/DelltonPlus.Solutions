@@ -1,4 +1,6 @@
 @page "/contact"
+@using System.ComponentModel.DataAnnotations
+@inject EnquiryClient Enquiries
 
 <PageTitle>Contact | DelltonPlus Solutions</PageTitle>
 
@@ -11,48 +13,86 @@
 
 <section class="section">
     <div class="wrap contact-grid">
-        <div class="panel reveal">
+        @* No scroll-in effect here: the answer to a sent form must be visible at once. *@
+        <div class="panel">
             <h2>Write to us</h2>
-            <p class="muted">Fill in the details and press the button. Your email app opens with the message ready to send. Fields marked * are required.</p>
 
-            <form class="form" data-mail-form="@Company.Email">
-                <div class="grid g2">
-                    <label>Full name *<input type="text" name="name" autocomplete="name" maxlength="100" required /></label>
-                    <label>Email address *<input type="email" name="email" autocomplete="email" maxlength="150" required /></label>
-                    <label>Phone number<input type="tel" name="phone" autocomplete="tel" maxlength="20" /></label>
-                    <label>Company / organization<input type="text" name="company" autocomplete="organization" maxlength="150" /></label>
+            @if (_thanks is not null)
+            {
+                <div class="form">
+                    <div class="msg" role="status"><Icon Name="info" /><span>@_thanks</span></div>
+                    <a class="btn btn-primary" href="/products">Explore products</a>
                 </div>
+            }
+            else
+            {
+                <p class="muted">Fill in the details and press the button. Fields marked * are required.</p>
 
-                <label>I am interested in
-                    <select name="interest">
-                        <option value="">Select an option</option>
-                        <optgroup label="Products">
-                            @foreach (var p in ProductCatalog.All)
-                            {
-                                <option value="@p.Slug" selected="@(p.Slug == _interest)">@p.Name</option>
-                            }
-                        </optgroup>
-                        <optgroup label="IT services">
-                            @foreach (var s in ServiceCatalog.All)
-                            {
-                                <option value="@s.Id" selected="@(s.Id == _interest)">@s.Title</option>
-                            }
-                        </optgroup>
-                        <option value="other">Something else</option>
-                    </select>
-                </label>
+                <EditForm Model="Input" OnValidSubmit="SubmitAsync" FormName="contact" class="form" novalidate="true">
+                    <DataAnnotationsValidator />
 
-                <label>Message *<textarea name="message" rows="5" maxlength="2000" placeholder="What would you like to improve? How many people will use it?" required></textarea></label>
+                    @if (_error is not null)
+                    {
+                        <div class="msg msg-error" role="alert">
+                            <Icon Name="info" />
+                            <span>@_error <a href="@MailLink()">Email it to @Company.Email</a></span>
+                        </div>
+                    }
 
-                <button type="submit" class="btn btn-primary btn-lg">Open email to send <Icon Name="send" /></button>
+                    <div class="grid g2">
+                        <div class="field">
+                            <label>Full name *<InputText @bind-Value="Input!.FullName" autocomplete="name" maxlength="100" /></label>
+                            <ValidationMessage For="() => Input!.FullName" />
+                        </div>
+                        <div class="field">
+                            <label>Email address *<InputText @bind-Value="Input!.Email" type="email" autocomplete="email" maxlength="150" /></label>
+                            <ValidationMessage For="() => Input!.Email" />
+                        </div>
+                        <div class="field">
+                            <label>Phone number<InputText @bind-Value="Input!.Phone" type="tel" autocomplete="tel" maxlength="20" /></label>
+                            <ValidationMessage For="() => Input!.Phone" />
+                        </div>
+                        <div class="field">
+                            <label>Company / organization<InputText @bind-Value="Input!.Organisation" autocomplete="organization" maxlength="150" /></label>
+                            <ValidationMessage For="() => Input!.Organisation" />
+                        </div>
+                    </div>
 
-                <div class="msg" role="status" data-form-note hidden>
-                    <Icon Name="info" />
-                    <span>Your email app should now be open with the message filled in. Press send there to reach us. If nothing opened, write to <a href="@($"mailto:{Company.Email}")"><strong>@Company.Email</strong></a>.</span>
-                </div>
+                    <label>I am interested in
+                        <InputSelect @bind-Value="Input!.Interest">
+                            <option value="">Select an option</option>
+                            <optgroup label="Products">
+                                @foreach (var p in ProductCatalog.All)
+                                {
+                                    <option value="@p.Slug">@p.Name</option>
+                                }
+                            </optgroup>
+                            <optgroup label="IT services">
+                                @foreach (var s in ServiceCatalog.All)
+                                {
+                                    <option value="@s.Id">@s.Title</option>
+                                }
+                            </optgroup>
+                            <option value="other">Something else</option>
+                        </InputSelect>
+                    </label>
 
-                <p class="fine">This form does not store anything on our website. See our <a href="/privacy">Privacy Policy</a>.</p>
-            </form>
+                    <div class="field">
+                        <label>Message *<InputTextArea @bind-Value="Input!.Message" rows="5" maxlength="2000" placeholder="What would you like to improve? How many people will use it?" /></label>
+                        <ValidationMessage For="() => Input!.Message" />
+                    </div>
+
+                    @* Not seen by people; a program that fills every field gives itself away. *@
+                    <div class="hp" aria-hidden="true">
+                        <label>Website<InputText @bind-Value="Input!.Website" tabindex="-1" autocomplete="off" /></label>
+                    </div>
+                    <input type="hidden" name="Input.StartedAt" value="@Input!.StartedAt" />
+
+                    <button type="submit" class="btn btn-primary btn-lg">Send message <Icon Name="send" /></button>
+
+                    <p class="fine">We use these details only to reply to you. See our <a href="/privacy">Privacy Policy</a>.</p>
+                </EditForm>
+            }
         </div>
 
         <aside class="contact-side reveal">
@@ -71,11 +111,73 @@
     /// <summary>Preselects the interest list when the visitor arrives from a product or service page.</summary>
     [SupplyParameterFromQuery(Name = "product")] public string? ProductSlug { get; set; }
 
-    private string? _interest;
+    [SupplyParameterFromForm(FormName = "contact")]
+    private ContactInput? Input { get; set; }
 
-    protected override void OnParametersSet()
+    [CascadingParameter] private HttpContext? HttpContext { get; set; }
+
+    private string? _thanks, _error;
+
+    protected override void OnInitialized() => Input ??= new ContactInput
     {
-        _interest = ProductCatalog.Find(ProductSlug)?.Slug
-            ?? ServiceCatalog.All.FirstOrDefault(s => string.Equals(s.Id, ProductSlug, StringComparison.OrdinalIgnoreCase))?.Id;
+        Interest = ProductCatalog.Find(ProductSlug)?.Slug
+            ?? ServiceCatalog.All.FirstOrDefault(s => string.Equals(s.Id, ProductSlug, StringComparison.OrdinalIgnoreCase))?.Id,
+        StartedAt = DateTime.UtcNow.Ticks,
+    };
+
+    private async Task SubmitAsync()
+    {
+        var form = Input!;
+        var (sent, message) = await Enquiries.SubmitAsync(new EnquiryRequest
+        {
+            FullName = form.FullName,
+            Email = form.Email,
+            Phone = form.Phone,
+            Company = form.Organisation,
+            ServiceInterest = InterestName(form.Interest),
+            Message = form.Message,
+            Website = form.Website,
+            FormStartedAtUtc = form.StartedAt > 0 && form.StartedAt <= DateTime.MaxValue.Ticks ? new DateTime(form.StartedAt, DateTimeKind.Utc) : null,
+            Source = "DelltonPlus.Solutions",
+        }, HttpContext?.Connection.RemoteIpAddress?.ToString());
+        if (sent) _thanks = message;
+        else _error = message;
+    }
+
+    private static string? InterestName(string? value) =>
+        ProductCatalog.Find(value)?.Name
+        ?? ServiceCatalog.All.FirstOrDefault(s => s.Id == value)?.Title
+        ?? (value == "other" ? "Something else" : null);
+
+    /// <summary>So that nothing typed is lost when the message cannot be sent from here.</summary>
+    private string MailLink()
+    {
+        var form = Input!;
+        var body = string.Join("\n", $"Name: {form.FullName}", $"Email: {form.Email}", $"Phone: {form.Phone}",
+            $"Company: {form.Organisation}", $"Interested in: {InterestName(form.Interest)}", "", form.Message);
+        return $"mailto:{Company.Email}?subject={Uri.EscapeDataString("Website enquiry")}&body={Uri.EscapeDataString(body)}";
+    }
+
+    private sealed class ContactInput
+    {
+        [Required(ErrorMessage = "Enter your name."), StringLength(100, MinimumLength = 2, ErrorMessage = "Enter your full name.")]
+        public string? FullName { get; set; }
+
+        [Required(ErrorMessage = "Enter your email."), EmailAddress(ErrorMessage = "Enter a valid email address."), StringLength(150)]
+        public string? Email { get; set; }
+
+        [RegularExpression(@"^[0-9+()\- .]{6,20}$", ErrorMessage = "Enter a valid phone number.")]
+        public string? Phone { get; set; }
+
+        [StringLength(150)]
+        public string? Organisation { get; set; }
+
+        public string? Interest { get; set; }
+
+        [Required(ErrorMessage = "Write your message."), StringLength(2000, MinimumLength = 5, ErrorMessage = "Write a little more (up to 2000 characters).")]
+        public string? Message { get; set; }
+
+        public string? Website { get; set; }
+        public long StartedAt { get; set; }
     }
 }

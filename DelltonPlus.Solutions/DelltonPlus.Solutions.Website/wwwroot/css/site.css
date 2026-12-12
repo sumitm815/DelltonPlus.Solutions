@@ -457,7 +457,11 @@ a.card:hover, .pcard:hover, .bento-item:hover {
 .fine { font-size: .84rem; color: var(--muted); }
 .fine a { text-decoration: underline; text-underline-offset: 3px; }
 .msg { display: flex; align-items: flex-start; gap: 10px; padding: 14px 16px; border-radius: 12px; font-size: .92rem; border: 1px solid color-mix(in srgb, var(--brand-3) 40%, transparent); background: color-mix(in srgb, var(--brand-3) 10%, transparent); }
-.msg[hidden] { display: none; }
+.msg-error { border-color: color-mix(in srgb, #e5484d 55%, transparent); background: color-mix(in srgb, #e5484d 12%, transparent); }
+.form .field { display: grid; gap: 6px; align-content: start; }
+.form .validation-message { font-size: .82rem; color: #e5484d; }
+.form input.invalid, .form textarea.invalid { border-color: #e5484d; }
+.form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 .contact-side { display: grid; gap: 14px; }
 .info { display: flex; gap: 14px; align-items: flex-start; padding: 20px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); font-size: .93rem; color: var(--muted); transition: border-color .2s; overflow-wrap: anywhere; }
